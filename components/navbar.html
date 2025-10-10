@@ -13,7 +13,6 @@
     width: 90%;
     /* left: 50%; */
     /* transform: translateX(-50%); */
-    box-shadow: var(--shadow);
     z-index: 1050;
     /* animation: navbarSlideDown 0.6s ease-out forwards; */
     /* opacity: 0; */
@@ -54,6 +53,7 @@
   .logo img {
     width: auto;
     height: 17px;
+    mix-blend-mode: luminosity;
   }
 
   .nav-links a:hover {
@@ -94,6 +94,72 @@
   .nav-links a:hover::after {
     transform: scaleX(1);
     transform-origin: left;
+  }
+
+  /* Dropdown Styles */
+  .nav-dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: var(--paper);
+    min-width: 200px;
+    border-radius: 8px;
+    z-index: 1000;
+    top: 100%;
+    left: 0;
+    padding: 0.5rem 0;
+    margin-top: 0.5rem;
+  }
+
+  .dropdown-content a {
+    color: var(--dark);
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.3s ease;
+    font-size: 0.9rem;
+  }
+
+  .dropdown-content a:hover {
+    background-color: var(--background);
+    color: var(--secondary);
+  }
+
+  .nav-dropdown:hover .dropdown-content {
+    display: block;
+  }
+
+  .nav-dropdown > a::after {
+    content: "▼";
+    font-size: 0.7rem;
+    margin-left: 0.5rem;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-dropdown:hover > a::after {
+    transform: rotate(180deg);
+  }
+
+  /* Contact Button Styling */
+  .contact-button {
+    background-color: var(--secondary);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .contact-button:hover {
+    background-color: var(--primary);
+    color: var(--paper);
+    transform: translateY(-1px);
   }
 
   /* Mobile menu button */
@@ -296,17 +362,14 @@
 />
 <link rel="preload" as="script" href="/assets/js/base.js" />
 
-<nav>
+<nav
+style="box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.05);"
+>
   <a href="index.html" class="logo">
     <picture>
-      <source
-        srcset="
-          https://res.cloudinary.com/dauv815j5/image/upload/v1750858103/logo_yqlr1b.svg
-        "
-        media="(max-width: 768px)"
-      />
+      <source srcset="../assets/logo.svg" media="(max-width: 768px)" />
       <img
-        src="https://res.cloudinary.com/dauv815j5/image/upload/v1750858101/BVR_logo_w3yj1w.svg"
+        src="../assets/logo-full.svg"
         alt="BVR Innovation Group"
         loading="eager"
         decoding="async"
@@ -328,9 +391,28 @@
   </button>
 
   <div class="nav-links">
-    <a href="index.html" id="nav-home">Home</a>
-    <a href="about.html" id="nav-about">About</a>
-    <a href="units.html" id="nav-units">Our Units</a>
+    <div class="nav-dropdown">
+      <a href="#" id="nav-what-we-do">What We Do</a>
+      <div class="dropdown-content">
+        <a href="#growth-solutions">Growth Solutions</a>
+        <a href="#innovation-strategy">Innovation Strategy</a>
+        <a href="#corporate-ventures">Corporate Venture Services</a>
+      </div>
+    </div>
+    <div class="nav-dropdown">
+      <a href="#" id="nav-industries">Industries</a>
+      <div class="dropdown-content">
+        <a href="#ag-tech">Ag-Tech</a>
+        <a href="#climate-tech">Climate-Tech</a>
+        <a href="#tourism-tech">Tourism-Tech</a>
+        <a href="#food-beverage">Food & Beverage</a>
+        <a href="#healthcare">Healthcare</a>
+        <a href="#education">Education</a>
+        <a href="#beauty-cosmetics">Beauty & Cosmetics</a>
+      </div>
+    </div>
+    <a href="#our-work" id="nav-work">Our Work</a>
+    <a href="about.html" id="nav-about">About Us</a>
   </div>
   <button data-modal="contact" class="contact-button">Contact us</button>
 </nav>

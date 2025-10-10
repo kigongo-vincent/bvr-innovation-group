@@ -3,18 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BVR Innovation Group</title>
+    <title>BVR Design – Growth & Innovation Partners for Africa</title>
+    <meta
+      name="description"
+      content="Designing Growth Systems for Africa's Next Generation of Enterprises. BVR is your Growth & Innovation Partner specializing in Ag-Tech, Climate-Tech, Tourism-Tech, and more."
+    />
+    <meta
+      name="keywords"
+      content="growth strategy, innovation consulting, Africa, Ag-Tech, Climate-Tech, Tourism-Tech, corporate ventures, BVR Design"
+    />
+    <meta
+      property="og:title"
+      content="BVR Design – Growth & Innovation Partners for Africa"
+    />
+    <meta
+      property="og:description"
+      content="Designing Growth Systems for Africa's Next Generation of Enterprises."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bvrdesign.africa" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="BVR Design – Growth & Innovation Partners for Africa"
+    />
+    <meta
+      name="twitter:description"
+      content="Designing Growth Systems for Africa's Next Generation of Enterprises."
+    />
     <link href="./assets/css/index.css" rel="stylesheet" />
     <link href="./assets/css/base.css" rel="stylesheet" />
     <link
       rel="shortcut icon"
-      href="https://res.cloudinary.com/dauv815j5/image/upload/v1750858103/logo_yqlr1b.svg"
+      href="./assets/logo.svg"
       type="image/x-icon"
     />
     <meta name="theme-color" content="white" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Satoshi:wght@300;400;500;600;700;800;900&display=swap"
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <script src="./assets/js/components.js" defer></script>
@@ -28,33 +57,60 @@
           once: true,
           offset: 100,
         });
-        // Stacked hero drop animation
+        // Smooth fade in/out animation for hero images
         const images = document.querySelectorAll(".stacked-hero-image");
-        // Set z-index so first image is on top, all below overlay
-        images.forEach((img, i) => {
-          img.style.zIndex = 99 - i;
-        });
         let current = 0;
-        function dropNext() {
+
+        function fadeToNext() {
           if (current < images.length - 1) {
             setTimeout(() => {
-              images[current].classList.add("drop-out-horizontal");
+              images[current].style.opacity = "0";
               current++;
-              dropNext();
-            }, 2000); // 2 seconds per image
+              images[current].style.opacity = "1";
+              fadeToNext();
+            }, 3000); // 3 seconds per image
           } else {
-            // Reset all except the top image, then restart
+            // Reset to first image and restart
             setTimeout(() => {
-              images.forEach((img, i) => {
-                if (i !== 0) img.classList.remove("drop-out-horizontal");
-              });
+              images[current].style.opacity = "0";
               current = 0;
-              dropNext();
-            }, 2000);
+              images[current].style.opacity = "1";
+              fadeToNext();
+            }, 3000);
           }
         }
-        dropNext();
+
+        // Initialize all images as hidden except the first
+        images.forEach((img, i) => {
+          img.style.opacity = i === 0 ? "1" : "0";
+          img.style.transition = "opacity 1s ease-in-out";
+        });
+
+        // Start the fade animation
+        fadeToNext();
       });
+
+      // Smooth scrolling function
+      function scrollToSection(sectionId) {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }
+      }
+
+      // Add smooth transitions to all sections
+      function addSmoothTransitions() {
+        const sections = document.querySelectorAll("section");
+        sections.forEach((section) => {
+          section.style.transition = "all 0.3s ease";
+        });
+      }
+
+      // Initialize smooth transitions
+      addSmoothTransitions();
     </script>
     <script src="./assets/js/base.js" defer></script>
     <script src="./assets/js/nav.js" defer></script>
@@ -68,44 +124,53 @@
       <div class="parallax-layer parallax-layer-back">
         <div class="stacked-hero-container">
           <img
-            src="https://res.cloudinary.com/dauv815j5/image/upload/v1750857142/landing_page_banner_image_1_i4t1nk.jpg"
+            src="https://images.pexels.com/photos/1181427/pexels-photo-1181427.jpeg"
             alt="Slider 2"
             class="stacked-hero-image"
           />
           <img
-            src="https://res.cloudinary.com/dauv815j5/image/upload/v1750857142/landing_page_banner_image_2_hpqzan.jpg"
+            src="https://images.pexels.com/photos/30269594/pexels-photo-30269594.jpeg"
             alt="Slider 3"
             class="stacked-hero-image"
           />
           <img
-            src="https://res.cloudinary.com/dauv815j5/image/upload/v1750857144/landing_page_banner_image_3_zimmoj.jpg"
+            src="https://images.pexels.com/photos/8730123/pexels-photo-8730123.jpeg"
             alt="Slider 4"
             class="stacked-hero-image"
           />
           <img
-            src="https://res.cloudinary.com/dauv815j5/image/upload/v1750857144/landing_page_banner_image_4_nbqhfu.jpg"
+            src="https://images.pexels.com/photos/9301297/pexels-photo-9301297.jpeg"
             alt="Slider 5"
-            class="stacked-hero-image"
-          />
-          <img
-            src="https://res.cloudinary.com/dauv815j5/image/upload/v1750857144/landing_page_image_5_leul7q.jpg"
-            alt="Slider 6"
             class="stacked-hero-image"
           />
         </div>
       </div>
       <div class="parallax-layer parallax-layer-base">
         <div class="hero-content" data-aos="fade-up" data-aos-delay="200">
-          <h1>Bend the Future</h1>
-          <p style="font-size: 16px">
-            We commercialise innovation — turning ideas into market-ready
-            ventures, <br />
-            platforms, and growth programs.
+          <h1>
+            Designing Growth Systems for Africa's Next Generation of Enterprises
+          </h1>
+          <p
+            style="
+              font-size: 18px;
+              font-weight: 400;
+              line-height: 1.6;
+              max-width: 600px;
+              margin: 0 auto 2rem;
+            "
+          >
+            We are your Growth & Innovation Partner, helping enterprises across
+            Africa transform ideas into scalable, market-ready ventures and
+            growth programs.
           </p>
 
           <div class="actions">
-            <button onclick="navigate('/units')">Explore our units</button>
-            <button data-modal="start-project">Start a project</button>
+            <button onclick="scrollToSection('our-work')" class="primary-btn">
+              Explore Our Work
+            </button>
+            <button onclick="scrollToSection('about')" class="secondary-btn">
+              Partner With Us
+            </button>
           </div>
         </div>
       </div>
@@ -116,6 +181,7 @@
       <div class="intro-content">
         <div class="intro-illustration">
           <img
+          style="mix-blend-mode: luminosity;"
             src="https://res.cloudinary.com/dauv815j5/image/upload/v1750857217/Who_are_we_oyqzcx.gif"
             alt="Who We Are Illustration"
           />
@@ -135,85 +201,449 @@
     </section>
 
     <!-- What We Do Section -->
-    <section class="units">
-      <div class="units-content">
+    <section class="what-we-do" id="what-we-do">
+      <div class="what-we-do-content">
         <h2 data-aos="fade-up">What We Do</h2>
-        <div class="units-grid">
-          <!-- <div class="unit-card" data-aos="fade-up" data-aos-delay="100">
-            <div class="unit-icon">
-              <svg width="80" height="80" viewBox="0 0 100 100">
-                <use href="assets/icons/units.svg#project-studio" />
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+          We design and deliver comprehensive growth systems that transform
+          enterprises across Africa.
+        </p>
+        <div class="services-grid">
+          <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-icon">
+              <svg width="30" height="60" viewBox="0 0 60 60" fill="none">
+                <circle
+                  cx="30"
+                  cy="30"
+                  r="25"
+                  stroke="var(--secondary)"
+                  stroke-width="2"
+                  fill="none"
+                />
+                <path
+                  d="M20 30L25 35L40 20"
+                  stroke="var(--secondary)"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
               </svg>
             </div>
-            <h3>BVR Project Studio</h3>
+            <h3>Growth Solutions</h3>
             <p>
-              We design and deliver business and development projects that
-              create measurable impact.
+              Strategic growth planning, market expansion, and revenue
+              optimization for established enterprises.
             </p>
-          </div> -->
-
-          <div class="unit-card" data-aos="fade-up" data-aos-delay="200">
-            <div class="unit-icon">
-              <!-- <svg width="100"  viewBox="0 0 200 200">
-                <use href="assets/icons/BVR launch pad.svg" />
-              </svg> -->
-              <img
-                src="https://res.cloudinary.com/dauv815j5/image/upload/v1750858100/BVR_launch_pad_ano4kl.svg"
-                alt=""
-              />
-            </div>
-            <h3>BVR Launch Lab</h3>
-            <p>
-              We build and launch digital platforms that generate revenue and
-              unlock new value.
-            </p>
+            <ul>
+              <li>Growth Strategy</li>
+              <li>Go-to-Market Innovation</li>
+              <li>Market Penetration</li>
+            </ul>
           </div>
 
-          <div class="unit-card" data-aos="fade-up" data-aos-delay="300">
-            <div class="unit-icon">
-              <img
-                src="https://res.cloudinary.com/dauv815j5/image/upload/v1750858099/BVR_Intelligence_vykz1h.svg"
-                alt=""
-              />
-            </div>
-            <h3>BVR Intelligence</h3>
-            <p>
-              We gather, analyze, and translate market data into decision-ready
-              insights.
-            </p>
-          </div>
-
-          <div class="unit-card" data-aos="fade-up" data-aos-delay="400">
-            <div class="unit-icon">
-              <img
-                src="https://res.cloudinary.com/dauv815j5/image/upload/v1750858098/BVR_Logo_18-18_bfysxf.svg"
-                alt=""
-              />
-            </div>
-            <h3>BVR Accelerator Studio</h3>
-            <p>
-              We design challenge-driven programs that help businesses grow
-              faster and better.
-            </p>
-          </div>
-
-          <!-- <div class="unit-card" data-aos="fade-up" data-aos-delay="500">
-            <div class="unit-icon">
-              <svg width="80" height="80" viewBox="0 0 100 100">
-                <use href="assets/icons/units.svg#horizon" />
+          <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="service-icon">
+              <svg width="30" height="60" viewBox="0 0 60 60" fill="none">
+                <circle
+                  cx="30"
+                  cy="30"
+                  r="25"
+                  stroke="var(--secondary)"
+                  stroke-width="2"
+                  fill="none"
+                />
+                <path
+                  d="M30 15L35 25L45 25L37 32L40 42L30 37L20 42L23 32L15 25L25 25L30 15Z"
+                  stroke="var(--secondary)"
+                  stroke-width="2"
+                  fill="var(--secondary)"
+                />
               </svg>
             </div>
-            <h3>BVR Horizon</h3>
+            <h3>Innovation Strategy</h3>
             <p>
-              We invest in, acquire, or co-build ventures that align with BVR's
-              vision for the future.
+              Opportunity mapping, innovation frameworks, and digital
+              transformation strategies.
             </p>
-          </div> -->
+            <ul>
+              <li>Opportunity Mapping</li>
+              <li>Innovation Frameworks</li>
+              <li>Digital Transformation</li>
+            </ul>
+          </div>
+
+          <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="service-icon">
+              <svg width="30" height="60" viewBox="0 0 60 60" fill="none">
+                <circle
+                  cx="30"
+                  cy="30"
+                  r="25"
+                  stroke="var(--secondary)"
+                  stroke-width="2"
+                  fill="none"
+                />
+                <rect
+                  x="20"
+                  y="20"
+                  width="20"
+                  height="20"
+                  stroke="var(--secondary)"
+                  stroke-width="2"
+                  fill="none"
+                />
+                <path
+                  d="M25 25H35M25 30H35M25 35H30"
+                  stroke="var(--secondary)"
+                  stroke-width="2"
+                />
+              </svg>
+            </div>
+            <h3>Corporate Venture Services</h3>
+            <p>
+              Venture building, corporate innovation labs, and strategic
+              partnerships.
+            </p>
+            <ul>
+              <li>Venture Building</li>
+              <li>Corporate Innovation Labs</li>
+              <li>Strategic Partnerships</li>
+            </ul>
+          </div>
         </div>
-        <div class="units-cta">
-          <button class="cta-button" onclick="navigate('/units')">
-            Explore the Units
+        <div class="services-cta">
+          <button class="cta-button" onclick="scrollToSection('our-work')">
+            See All Services
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section class="industries" id="industries">
+      <div class="industries-content">
+        <h2 data-aos="fade-up">Industries We Serve</h2>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+          We specialize in driving innovation and growth across key sectors
+          shaping Africa's future.
+        </p>
+        <div class="industries-grid">
+          <div class="industry-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="industry-icon">🌱</div>
+            <h3>Ag-Tech</h3>
+            <p>
+              Agricultural technology solutions, precision farming, and
+              sustainable food systems.
+            </p>
+          </div>
+          <div class="industry-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="industry-icon">🌍</div>
+            <h3>Climate-Tech</h3>
+            <p>
+              Environmental solutions, renewable energy, and climate adaptation
+              technologies.
+            </p>
+          </div>
+          <div class="industry-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="industry-icon">🏔️</div>
+            <h3>Tourism-Tech</h3>
+            <p>
+              Digital tourism platforms, hospitality innovation, and sustainable
+              travel solutions.
+            </p>
+          </div>
+          <div class="industry-card" data-aos="fade-up" data-aos-delay="350">
+            <div class="industry-icon">🍽️</div>
+            <h3>Food & Beverage</h3>
+            <p>
+              Food processing innovation, supply chain optimization, and market
+              expansion.
+            </p>
+          </div>
+          <div class="industry-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="industry-icon">🏥</div>
+            <h3>Healthcare</h3>
+            <p>
+              Health technology solutions, telemedicine, and healthcare delivery
+              innovation.
+            </p>
+          </div>
+          <div class="industry-card" data-aos="fade-up" data-aos-delay="450">
+            <div class="industry-icon">🎓</div>
+            <h3>Education</h3>
+            <p>
+              EdTech platforms, digital learning solutions, and educational
+              infrastructure.
+            </p>
+          </div>
+          <div class="industry-card" data-aos="fade-up" data-aos-delay="500">
+            <div class="industry-icon">💄</div>
+            <h3>Beauty & Cosmetics</h3>
+            <p>
+              Beauty tech innovation, sustainable cosmetics, and digital beauty
+              platforms.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Work Section -->
+    <section class="our-work" id="our-work">
+      <div class="our-work-content">
+        <h2 data-aos="fade-up">Our Work</h2>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+          Discover how we've helped enterprises across Africa transform their
+          growth trajectories.
+        </p>
+        <div class="work-grid">
+          <div class="work-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="work-image">
+              <img
+                src="https://res.cloudinary.com/dauv815j5/image/upload/v1750857798/adapt_flxplh.jpg"
+                alt="Ag-Tech Innovation"
+              />
+              <div class="work-overlay">
+                <h4>Scaling Ag-Tech in Uganda</h4>
+                <p>Building sustainable farming solutions</p>
+              </div>
+            </div>
+            <div class="work-content">
+              <h3>Ag-Tech Innovation Platform</h3>
+              <p>
+                Developed a comprehensive digital platform connecting farmers
+                with technology solutions, resulting in 40% yield improvement.
+              </p>
+              <div class="work-tags">
+                <span class="tag">Ag-Tech</span>
+                <span class="tag">Digital Platform</span>
+                <span class="tag">Uganda</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="work-image">
+              <img
+                src="https://res.cloudinary.com/dauv815j5/image/upload/v1750857799/evolution_kuthvr.jpg"
+                alt="Tourism Innovation"
+              />
+              <div class="work-overlay">
+                <h4>Building Legacy Growth Systems</h4>
+                <p>Tourism-Tech transformation</p>
+              </div>
+            </div>
+            <div class="work-content">
+              <h3>Tourism-Tech Ecosystem</h3>
+              <p>
+                Created an integrated tourism platform that increased visitor
+                engagement by 60% and streamlined operations for local
+                businesses.
+              </p>
+              <div class="work-tags">
+                <span class="tag">Tourism-Tech</span>
+                <span class="tag">Ecosystem</span>
+                <span class="tag">Growth</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="work-image">
+              <img
+                src="https://res.cloudinary.com/dauv815j5/image/upload/v1750857799/balance_jkfjf9.jpg"
+                alt="Climate Innovation"
+              />
+              <div class="work-overlay">
+                <h4>Climate-Tech Solutions</h4>
+                <p>Sustainable innovation</p>
+              </div>
+            </div>
+            <div class="work-content">
+              <h3>Climate-Tech Accelerator</h3>
+              <p>
+                Launched a climate technology accelerator program supporting 15
+                startups focused on environmental solutions.
+              </p>
+              <div class="work-tags">
+                <span class="tag">Climate-Tech</span>
+                <span class="tag">Accelerator</span>
+                <span class="tag">Sustainability</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-card" data-aos="fade-up" data-aos-delay="350">
+            <div class="work-image">
+              <img
+                src="https://res.cloudinary.com/dauv815j5/image/upload/v1750857799/opportunity_seeuhz.jpg"
+                alt="Healthcare Innovation"
+              />
+              <div class="work-overlay">
+                <h4>Healthcare Innovation</h4>
+                <p>Digital health solutions</p>
+              </div>
+            </div>
+            <div class="work-content">
+              <h3>Digital Health Platform</h3>
+              <p>
+                Developed a telemedicine platform that improved healthcare
+                access for rural communities by 80%.
+              </p>
+              <div class="work-tags">
+                <span class="tag">Healthcare</span>
+                <span class="tag">Telemedicine</span>
+                <span class="tag">Access</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="work-image">
+              <img
+                src="https://res.cloudinary.com/dauv815j5/image/upload/v1750857798/adapt_flxplh.jpg"
+                alt="Education Innovation"
+              />
+              <div class="work-overlay">
+                <h4>EdTech Transformation</h4>
+                <p>Learning innovation</p>
+              </div>
+            </div>
+            <div class="work-content">
+              <h3>Educational Technology Hub</h3>
+              <p>
+                Created a comprehensive EdTech platform serving 50,000+ students
+                with personalized learning experiences.
+              </p>
+              <div class="work-tags">
+                <span class="tag">Education</span>
+                <span class="tag">EdTech</span>
+                <span class="tag">Learning</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-card" data-aos="fade-up" data-aos-delay="450">
+            <div class="work-image">
+              <img
+                src="https://res.cloudinary.com/dauv815j5/image/upload/v1750857799/evolution_kuthvr.jpg"
+                alt="Food Innovation"
+              />
+              <div class="work-overlay">
+                <h4>Food & Beverage Innovation</h4>
+                <p>Supply chain optimization</p>
+              </div>
+            </div>
+            <div class="work-content">
+              <h3>Food Supply Chain Platform</h3>
+              <p>
+                Optimized food distribution networks reducing waste by 35% and
+                improving farmer income by 50%.
+              </p>
+              <div class="work-tags">
+                <span class="tag">Food & Beverage</span>
+                <span class="tag">Supply Chain</span>
+                <span class="tag">Optimization</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Partners Section -->
+    <section class="our-partners" id="our-partners">
+      <div class="partners-content">
+        <h2 data-aos="fade-up">Our Partners</h2>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+          Our growth partners and clients shaping Africa's innovation landscape.
+        </p>
+        <div class="partners-grid">
+          <div class="partner-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="partner-logo">
+              <h3>Nextford University</h3>
+            </div>
+            <p>Educational Innovation Partner</p>
+          </div>
+          <div class="partner-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="partner-logo">
+              <h3>Shona Capital</h3>
+            </div>
+            <p>Investment Partner</p>
+          </div>
+          <div class="partner-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="partner-logo">
+              <h3>Stanbic Business Incubator</h3>
+            </div>
+            <p>Business Development Partner</p>
+          </div>
+          <div class="partner-card" data-aos="fade-up" data-aos-delay="350">
+            <div class="partner-logo">
+              <h3>Bunyonyi Overland Camp</h3>
+            </div>
+            <p>Tourism Innovation Partner</p>
+          </div>
+          <div class="partner-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="partner-logo">
+              <h3>UNDP</h3>
+            </div>
+            <p>Development Partner</p>
+          </div>
+          <div class="partner-card" data-aos="fade-up" data-aos-delay="450">
+            <div class="partner-logo">
+              <h3>NSSF</h3>
+            </div>
+            <p>Strategic Partner</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Footprint Section -->
+    <section class="studio-footprint" id="studio-footprint">
+      <div class="footprint-content">
+        <h2 data-aos="fade-up">Our Studio Footprint</h2>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+          Strategically located across Uganda to serve enterprises throughout
+          the region.
+        </p>
+        <div class="studios-grid">
+          <div class="studio-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="studio-icon">🏢</div>
+            <h3>Kampala</h3>
+            <p>Headquarters & Innovation Hub</p>
+            <div class="studio-focus">
+              <span class="focus-tag">Corporate Ventures</span>
+              <span class="focus-tag">Strategy</span>
+            </div>
+          </div>
+          <div class="studio-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="studio-icon">🌄</div>
+            <h3>Fort Portal</h3>
+            <p>Tourism & Hospitality Innovation</p>
+            <div class="studio-focus">
+              <span class="focus-tag">Tourism-Tech</span>
+              <span class="focus-tag">Hospitality</span>
+            </div>
+          </div>
+          <div class="studio-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="studio-icon">🌾</div>
+            <h3>Kabale</h3>
+            <p>Ag-Tech & Rural Development</p>
+            <div class="studio-focus">
+              <span class="focus-tag">Ag-Tech</span>
+              <span class="focus-tag">Rural Innovation</span>
+            </div>
+          </div>
+          <div class="studio-card" data-aos="fade-up" data-aos-delay="350">
+            <div class="studio-icon">🌍</div>
+            <h3>Arua</h3>
+            <p>Cross-Border & Regional Expansion</p>
+            <div class="studio-focus">
+              <span class="focus-tag">Regional Growth</span>
+              <span class="focus-tag">Cross-Border</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -223,6 +653,7 @@
       <div class="philosophy-content">
         <div class="philosophy-shape">
           <img
+          style="mix-blend-mode: luminosity;"
             src="https://res.cloudinary.com/dauv815j5/image/upload/v1750857215/We_are_the_team_you_call..._tx4cnv.gif"
             alt="Abstract shape representing movement and innovation"
           />

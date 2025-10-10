@@ -1,12 +1,13 @@
 /* Generic Styles */
 * {
   margin: 0;
-  font-family: poppins, "sans-serif";
+  font-family: "Manrope", "Satoshi", poppins, "sans-serif";
   padding: 0;
   color: var(--dark);
-  transition: .3s;
+  transition: all 0.3s ease;
   box-sizing: border-box;
   scroll-behavior: smooth;
+  font-size: 13.5px;
 }
 
 /* Parallax Styles */
@@ -48,24 +49,84 @@ body {
 }
 
 :root {
-  --paper: #f9f9f9;
-  --pale: #f5f5f5;
-  --primary: #3eb8ba;
-  --primary-light: #8ee3e5;
-  --dark: #1e1e1e;
-  --shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+  /* Slate + Bronze Accents Color Palette */
+  --primary: #1c1c1c; /* Charcoal */
+  --secondary: #c89b3c; /* Warm Bronze */
+  --background: #f7f4f0; /* Light Sand */
+  --accent: #1e4b4b; /* Deep Teal */
+  --paper: #fffdfa; /* Off-white for better contrast */
+  --pale: #f7f4f0; /* Light Sand */
+  --primary-light: #c89b3c; /* Warm Bronze */
+  --dark: #1c1c1c; /* Charcoal */
+  --shadow: none; /* No shadows */
+  --text-light: #666666;
+  --border-light: #e5e5e5;
 }
 
+/* Typography with Color Palette */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--primary);
+  font-family: "Manrope", "Satoshi", poppins, "sans-serif";
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+h2 {
+  font-size: 2rem;
+}
+h3 {
+  font-size: 1.5rem;
+}
+h4 {
+  font-size: 1.25rem;
+}
+h5 {
+  font-size: 1.125rem;
+}
+h6 {
+  font-size: 1rem;
+}
+
+p,
+span,
+div {
+  color: var(--dark);
+  font-family: "Manrope", "Satoshi", poppins, "sans-serif";
+}
+
+a {
+  color: var(--secondary);
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+/* Button Styling with Color Palette */
 button {
-  background-color: transparent;
+  background-color: var(--secondary);
+  color: white;
   outline: none;
   border: none;
   padding: 10px 20px;
-  border-radius: 4px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
 }
 
-:not(h1, h3, h2) {
-  font-size: 13.5px;
+button:hover {
+  background-color: var(--primary);
+  color: var(--paper);
+  transform: translateY(-1px);
 }
 
 /* Navbar Styles */
