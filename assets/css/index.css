@@ -296,23 +296,20 @@
   overflow: hidden;
 }
 
-
-
-
-
 .service-icon {
-  width: 80px;
-  height: 80px;
+  width: 50px;
+  height: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 1.5rem;
   background: var(--background);
+  color: var(--secondary);
   border-radius: 12px;
 }
 
 .service-card h3 {
-  color: var(--dark);
+  color: var(--primary-color);
   font-size: 1.5rem;
   margin-bottom: 1rem;
   font-weight: 600;
@@ -622,7 +619,6 @@
   position: relative;
   overflow: hidden;
 }
-
 
 .studio-card:hover {
   transform: translateY(-5px);

@@ -90,7 +90,7 @@
 }
 
 .about-hero-content p {
-  /* font-size: 1.1rem; */
+  font-size: 1.1rem;
   margin-bottom: 1rem;
   text-align: center;
   max-width: 800px;
@@ -101,27 +101,32 @@
 .about-hero-content .highlight {
   /* font-size: 1.3rem; */
   font-weight: 600;
-  color: var(--brand-color);
+  color: var(--secondary);
 }
 
 /* Philosophy Section */
 .philosophy-section {
-  padding: var(--section-padding);
-  background-color: #f8f9fa;
+  /* padding: var(--section-padding); */
 }
 
 .philosophy-content {
-  max-width: 1200px;
+  /* max-width: 1200px; */
+  /* max-width: 90vw; */
+  /* margin: auto; */
   margin: 0 auto;
-  padding: 0 2rem;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* padding: 0 2rem; */
   gap: 4rem;
   align-items: center;
 }
 
 .philosophy-text {
   position: relative;
+  /* background-color: red; */
+  padding-left: 5vw;
 }
 
 .philosophy-illustration {
@@ -143,8 +148,9 @@
 /* Process Section */
 .process-section {
   position: relative;
+  background-color: var(--paper);
   padding: var(--section-padding);
-  color: var(--light-text);
+  /* color: var(--light-text); */
 }
 
 .process-background {
@@ -169,15 +175,10 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    to bottom,
-    var(--overlay-color),
-    rgba(0, 0, 0, 0.7)
-  );
 }
 
 .process-content {
-  max-width: 1200px;
+  max-width: 90vw;
   margin: 0 auto;
   padding: 0 2rem;
   position: relative;
@@ -202,7 +203,8 @@
 }
 
 .process-step {
-  background: rgba(255, 255, 255, 0.1);
+  /* background: rgba(255, 255, 255, 0.1); */
+  background-color: var(--pale);
   padding: 2rem;
   border-radius: 10px;
   backdrop-filter: blur(10px);
@@ -211,7 +213,7 @@
 .step-number {
   width: 40px;
   height: 40px;
-  background: var(--brand-color);
+  background: var(--secondary);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -285,7 +287,7 @@
   gap: 3rem;
   align-items: center;
   margin-top: 3rem;
-  background: var(--primary);
+  background: var(--pale);
   padding: 3rem;
   border-radius: 20px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
@@ -296,6 +298,7 @@
   padding: 2rem;
   border-radius: 15px;
   transition: transform 0.3s ease;
+  /* color: var(--secondary); */
 }
 
 .others {
@@ -315,7 +318,7 @@
 
 .others h3,
 .we h3 {
-  color: var(--text-color);
+  color: var(--secondary);
   font-size: 1.5rem;
   margin-bottom: 1.5rem;
   text-align: center;
@@ -444,7 +447,7 @@
 .belief-icon {
   width: 60px;
   height: 60px;
-  background: var(--brand-color);
+  background: var(--secondary);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -461,24 +464,9 @@
 .cta {
   position: relative;
   padding: var(--section-padding);
-  background: linear-gradient(
-    135deg,
-    var(--primary) 0%,
-    rgba(62, 184, 186, 0.9) 100%
-  );
+  background: var(--paper);
+  color: var(--text-color);
   overflow: hidden;
-}
-
-.cta::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: url("https://res.cloudinary.com/dauv815j5/image/upload/v1750857216/WhatsApp_Image_2025-06-25_at_12.44.34_jz0bl3.jpg") center/cover no-repeat;
-  opacity: 0.1;
-  z-index: 0;
 }
 
 .cta-content {
@@ -493,14 +481,14 @@
 .cta h2 {
   font-size: 2.5rem;
   margin-bottom: 1.5rem;
-  color: var(--paper);
+  color: var(--secondary);
   font-weight: 600;
 }
 
 .cta-subtitle {
   font-size: 1.25rem;
   margin-bottom: 2.5rem;
-  color: var(--paper);
+  /* color: var(--paper); */
   opacity: 0.9;
 }
 
@@ -529,18 +517,18 @@
 .cta-button.primary:hover {
   transform: translateY(-3px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-  background: white;
+  /* background: white; */
 }
 
 .cta-button.secondary {
   background: transparent;
-  color: var(--paper);
-  border: 2px solid var(--paper);
+  color: var(--primary);
+  border: 1px solid var(--primary);
 }
 
 .cta-button.secondary:hover {
   transform: translateY(-3px);
-  background: rgba(255, 255, 255, 0.1);
+  /* background: rgba(255, 255, 255, 0.1); */
 }
 
 /* Responsive Design */
